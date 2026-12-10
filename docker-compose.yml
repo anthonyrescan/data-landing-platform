@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: data_landing_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-landing}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-landing}
+      POSTGRES_DB: ${POSTGRES_DB:-landing}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

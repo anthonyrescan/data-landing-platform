@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: dim_team
+    columns:
+      - name: team_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_game
+    columns:
+      - name: game_id
+        tests:
+          - unique
+          - not_null
+      - name: home_team_id
+        tests:
+          - relationships:
+              to: ref('dim_team')
+              field: team_id
+      - name: away_team_id
+        tests:
+          - relationships:
+              to: ref('dim_team')
+              field: team_id
