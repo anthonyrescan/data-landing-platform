@@ -78,10 +78,3 @@ extractor does via `python-dotenv`).
 5. Add `dbt/models/staging/<name>/_<name>__sources.yml` for the new raw tables, plus
    a `stg_*.sql` per table that dedupes on the natural key and renames columns.
 6. Extend or add `marts/` models on top of the new staging models.
-
-## Next steps for the MLB source
-
-Good next endpoints: boxscore (`/game/{gamePk}/boxscore`) and play-by-play
-(`/game/{gamePk}/playByPlay`) for pitch- and at-bat-level fact tables — both are more
-deeply nested than teams/schedule, so `pd.json_normalize` alone won't flatten them;
-plan on unpacking the nested lists (e.g. `plays`) before loading.
